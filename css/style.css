@@ -766,6 +766,32 @@ img { max-width: 100%; }
     html { scroll-behavior: auto; }
 }
 
+/* 真正的 flex 行（Bootstrap 3 的 .row 是浮动，align-items 无效） */
+.row-flex {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.row-flex:before,
+.row-flex:after { display: none !important; }
+
+/* 关键节点网格：最后一行不足 4 个时居中，避免右侧大片空白 */
+.plan-timeline { justify-content: center; }
+
+/* 未来规划底部按钮组 */
+.cta-actions {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+}
+.cta-actions .btn { width: 100%; min-width: 168px; }
+
+@media (max-width: 991px) {
+    .cta-actions { align-items: flex-start; margin-top: 18px; }
+    .cta-actions .btn { width: auto; }
+}
+
 /* ---------------- 未来发展规划 ---------------- */
 .plan-card {
     background: #fff;
